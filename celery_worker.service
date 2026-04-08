@@ -1,0 +1,17 @@
+[Unit]
+Description=RM Funding Celery Worker
+After=network.target
+
+[Service]
+Type=forking
+User=abel
+Group=www-data
+WorkingDirectory=/home/abel/Desktop/My Projects/Grants
+Environment="PATH=/home/abel/Desktop/My Projects/Grants/venv/bin"
+ExecStart=/home/abel/Desktop/My Projects/Grants/venv/bin/celery -A config worker -l info --logfile=logs/celery_worker.log --pidfile=logs/celery_worker.pid
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

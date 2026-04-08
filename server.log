@@ -1,0 +1,1007 @@
+INFO 2026-03-17 13:16:14,526 autoreload Watching for file changes with StatReloader
+INFO 2026-03-17 13:16:17,475 basehttp "GET / HTTP/1.1" 200 49338
+INFO 2026-03-17 13:16:28,209 basehttp "GET /accounts/password/reset/ HTTP/1.1" 200 16345
+INFO 2026-03-17 13:16:29,951 basehttp "GET /accounts/password/reset/ HTTP/1.1" 200 16345
+INFO 2026-03-17 13:16:35,674 basehttp "POST /accounts/password/reset/ HTTP/1.1" 302 0
+INFO 2026-03-17 13:16:35,756 basehttp "GET /accounts/password/reset/done/ HTTP/1.1" 200 16826
+INFO 2026-03-17 13:20:57,714 basehttp "GET /accounts/login/ HTTP/1.1" 200 18804
+WARNING 2026-03-17 13:20:57,896 log Not Found: /favicon.ico
+INFO 2026-03-17 13:21:24,299 basehttp "GET /accounts/signup/ HTTP/1.1" 200 22257
+INFO 2026-03-17 13:21:37,466 basehttp "POST /accounts/signup/ HTTP/1.1" 302 0
+INFO 2026-03-17 13:21:37,508 basehttp "GET /accounts/confirm-email/ HTTP/1.1" 200 17286
+INFO 2026-03-17 13:23:31,756 basehttp "GET /accounts/signup/ HTTP/1.1" 200 22387
+INFO 2026-03-17 13:23:54,232 basehttp "GET / HTTP/1.1" 200 49338
+INFO 2026-03-17 13:23:59,490 basehttp "GET /accounts/login/ HTTP/1.1" 200 18804
+INFO 2026-03-17 13:24:03,027 basehttp "GET /subscriptions/plans/ HTTP/1.1" 200 13624
+INFO 2026-03-17 13:24:10,088 basehttp "GET /about/ HTTP/1.1" 200 5083
+INFO 2026-03-17 13:24:25,263 basehttp "GET /subscriptions/plans/ HTTP/1.1" 200 13624
+WARNING 2026-03-17 13:24:25,394 log Not Found: /favicon.ico
+INFO 2026-03-17 13:24:28,586 basehttp "GET /accounts/signup/ HTTP/1.1" 200 22257
+INFO 2026-03-17 13:24:43,871 basehttp "GET /accounts/login/ HTTP/1.1" 200 18804
+WARNING 2026-03-17 13:24:43,994 log Not Found: /favicon.ico
+INFO 2026-03-17 13:24:51,335 basehttp "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2026-03-17 13:24:51,380 basehttp "GET /accounts/confirm-email/ HTTP/1.1" 200 17286
+INFO 2026-03-17 13:25:57,307 basehttp "GET /accounts/confirm-email/NA:1w2UPg:trFnZaicEiCd-gkVSyUVZTTOl3S5QFVyhOLyfdeICJ0/ HTTP/1.1" 302 0
+INFO 2026-03-17 13:25:57,371 basehttp "GET / HTTP/1.1" 200 49989
+WARNING 2026-03-17 13:25:57,682 log Not Found: /favicon.ico
+INFO 2026-03-17 13:26:17,136 basehttp "GET /accounts/login/ HTTP/1.1" 200 18804
+INFO 2026-03-17 13:26:29,868 basehttp "GET / HTTP/1.1" 200 49338
+INFO 2026-03-17 13:26:45,944 basehttp "GET /accounts/confirm-email/NA:1w2UPg:trFnZaicEiCd-gkVSyUVZTTOl3S5QFVyhOLyfdeICJ0/ HTTP/1.1" 200 16494
+INFO 2026-03-17 13:27:04,354 basehttp "GET /accounts/confirm-email/NA:1w2UPg:trFnZaicEiCd-gkVSyUVZTTOl3S5QFVyhOLyfdeICJ0/ HTTP/1.1" 200 16494
+INFO 2026-03-17 13:27:07,152 basehttp "GET /accounts/email/ HTTP/1.1" 302 0
+INFO 2026-03-17 13:27:07,192 basehttp "GET /accounts/login/?next=/accounts/email/ HTTP/1.1" 200 18832
+INFO 2026-03-17 13:27:14,606 basehttp "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2026-03-17 13:27:14,644 basehttp "GET / HTTP/1.1" 200 50416
+INFO 2026-03-17 13:27:24,590 basehttp "GET /subscriptions/plans/ HTTP/1.1" 200 14672
+ERROR 2026-03-17 13:27:36,039 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 48, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:27:36,055 log Bad Request: /subscriptions/subscribe/monthly/
+WARNING 2026-03-17 13:27:36,056 basehttp "GET /subscriptions/subscribe/monthly/ HTTP/1.1" 400 5409
+ERROR 2026-03-17 13:27:46,075 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 48, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:27:46,085 log Bad Request: /subscriptions/subscribe/quarterly/
+WARNING 2026-03-17 13:27:46,085 basehttp "GET /subscriptions/subscribe/quarterly/ HTTP/1.1" 400 5409
+INFO 2026-03-17 13:34:09,464 autoreload /home/abel/Desktop/My Projects/Grants/subscriptions/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+March 17, 2026 - 13:16:14
+Django version 4.2.7, using settings 'config.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+INFO 2026-03-17 13:34:10,559 autoreload Watching for file changes with StatReloader
+INFO 2026-03-17 13:34:56,245 autoreload /home/abel/Desktop/My Projects/Grants/subscriptions/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+March 17, 2026 - 13:34:11
+Django version 4.2.7, using settings 'config.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+INFO 2026-03-17 13:34:57,228 autoreload Watching for file changes with StatReloader
+INFO 2026-03-17 13:43:07,226 autoreload /home/abel/Desktop/My Projects/Grants/config/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+March 17, 2026 - 13:34:57
+Django version 4.2.7, using settings 'config.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+INFO 2026-03-17 13:43:08,340 autoreload Watching for file changes with StatReloader
+ERROR 2026-03-17 13:43:55,265 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 75, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:43:55,326 log Bad Request: /subscriptions/subscribe/monthly/
+WARNING 2026-03-17 13:43:55,326 basehttp "GET /subscriptions/subscribe/monthly/ HTTP/1.1" 400 5409
+WARNING 2026-03-17 13:43:55,420 log Not Found: /favicon.ico
+INFO 2026-03-17 13:43:59,424 basehttp "GET /subscriptions/plans/ HTTP/1.1" 200 23895
+ERROR 2026-03-17 13:44:17,059 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 75, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:44:17,065 log Bad Request: /subscriptions/subscribe/monthly/
+WARNING 2026-03-17 13:44:17,065 basehttp "GET /subscriptions/subscribe/monthly/ HTTP/1.1" 400 5409
+ERROR 2026-03-17 13:44:28,382 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 75, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:44:28,388 log Bad Request: /subscriptions/subscribe/quarterly/
+WARNING 2026-03-17 13:44:28,389 basehttp "GET /subscriptions/subscribe/quarterly/ HTTP/1.1" 400 5409
+ERROR 2026-03-17 13:44:39,113 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 75, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:44:39,123 log Bad Request: /subscriptions/subscribe/semi_annual/
+WARNING 2026-03-17 13:44:39,124 basehttp "GET /subscriptions/subscribe/semi_annual/ HTTP/1.1" 400 5409
+ERROR 2026-03-17 13:45:37,264 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 75, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:45:37,281 log Bad Request: /subscriptions/subscribe/semi_annual/
+WARNING 2026-03-17 13:45:37,282 basehttp "GET /subscriptions/subscribe/semi_annual/ HTTP/1.1" 400 5409
+WARNING 2026-03-17 13:45:37,424 log Not Found: /favicon.ico
+ERROR 2026-03-17 13:45:38,421 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 75, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:45:38,432 log Bad Request: /subscriptions/subscribe/semi_annual/
+WARNING 2026-03-17 13:45:38,433 basehttp "GET /subscriptions/subscribe/semi_annual/ HTTP/1.1" 400 5409
+WARNING 2026-03-17 13:45:38,658 log Not Found: /favicon.ico
+ERROR 2026-03-17 13:45:39,478 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 75, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:45:39,486 log Bad Request: /subscriptions/subscribe/semi_annual/
+WARNING 2026-03-17 13:45:39,487 basehttp "GET /subscriptions/subscribe/semi_annual/ HTTP/1.1" 400 5409
+ERROR 2026-03-17 13:45:41,123 middleware Error occurred: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/home/abel/Desktop/My Projects/Grants/subscriptions/views.py", line 75, in subscribe
+    payment = Payment.objects.create(
+        user=request.user,
+    ...<4 lines>...
+        status='pending'
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 658, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/query.py", line 1805, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/abel/Desktop/My Projects/Grants/venv/lib/python3.13/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "payments_transaction_id_key"
+DETAIL:  Key (transaction_id)=() already exists.
+
+WARNING 2026-03-17 13:45:41,137 log Bad Request: /subscriptions/subscribe/semi_annual/
+WARNING 2026-03-17 13:45:41,138 basehttp "GET /subscriptions/subscribe/semi_annual/ HTTP/1.1" 400 5409
+Performing system checks...
+
+System check identified no issues (0 silenced).
+March 17, 2026 - 13:43:08
+Django version 4.2.7, using settings 'config.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+

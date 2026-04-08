@@ -1,0 +1,17 @@
+[Unit]
+Description=RM Funding Celery Beat
+After=network.target
+
+[Service]
+Type=simple
+User=abel
+Group=www-data
+WorkingDirectory=/home/abel/Desktop/My Projects/Grants
+Environment="PATH=/home/abel/Desktop/My Projects/Grants/venv/bin"
+ExecStart=/home/abel/Desktop/My Projects/Grants/venv/bin/celery -A config beat -l info --logfile=logs/celery_beat.log --pidfile=logs/celery_beat.pid
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
